@@ -4,15 +4,15 @@
       "title": "Pig-shaped cutting board",
       "category": "Cutting board",
       "dateAdded": "2025",
-      "image": "/assets/wood%20working/Pig%20CB.jpeg",
+      "image": "/assets/uploads/Wood Working/Pig CB2.jpg",
       "imageAlt": "Pig-shaped wooden cutting board",
       "description": "A playful board made for the kitchen."
     },
     {
-      "title": "Pork cuts board",
+      "title": "Bacon Board",
       "category": "Cutting board",
       "dateAdded": "2025",
-      "image": "/assets/wood%20working/Pig%20CB2.webp",
+      "image": "/assets/uploads/Wood Working/Pig CB.jpeg",
       "imageAlt": "Pig-shaped cutting board with pork cuts burned into the surface",
       "description": "A shaped board with burned-in butcher-cut details."
     },
@@ -20,7 +20,7 @@
       "title": "Tobacco stick flag",
       "category": "Decorative work",
       "dateAdded": "2024",
-      "image": "/assets/wood%20working/Tabbaco%20Stick%20Flag.jpeg",
+      "image": "/assets/uploads/Wood Working/Tabbaco Stick Flag2.jpeg",
       "imageAlt": "American flag made from reclaimed North Carolina tobacco sticks",
       "description": "Made from reclaimed North Carolina tobacco sticks."
     },
@@ -28,7 +28,7 @@
       "title": "North Carolina cutting board",
       "category": "Cutting board",
       "dateAdded": "2025",
-      "image": "/assets/wood%20working/first_in_freedom.webp",
+      "image": "/assets/uploads/Wood Working/first_in_freedom.jpeg",
       "imageAlt": "Cutting board shaped like North Carolina",
       "description": "A regional piece with local character."
     },
@@ -36,7 +36,7 @@
       "title": "Pork cuts reference board",
       "category": "Cutting board",
       "dateAdded": "2026",
-      "image": "/assets/wood%20working/Resized_20260203_164604.webp",
+      "image": "/assets/uploads/Wood Working/Resized_20260203_164604.jpeg",
       "imageAlt": "Pig-shaped cutting board showing pork cuts",
       "description": "An illustrated kitchen reference burned into wood."
     },
@@ -44,7 +44,7 @@
       "title": "North Carolina lighthouse board",
       "category": "Cutting board",
       "dateAdded": "2025-06-01",
-      "image": "/assets/wood%20working/NC%20light%20house.webp",
+      "image": "/assets/uploads/Wood Working/NC light house.jpg",
       "imageAlt": "North Carolina lighthouse illustrated on a cutting board",
       "description": "A familiar coastal landmark made in wood."
     },
@@ -52,9 +52,17 @@
       "title": "Frauenkirche, Dresden",
       "category": "Wood Burned Art",
       "dateAdded": "2026-11-02",
-      "image": "/assets/uploads/Wood%20Working/franenkirche%20dresden%201.jpg",
+      "image": "/assets/uploads/Wood Working/franenkirche dresden 1.jpg",
       "imageAlt": "A beautiful wood-burned picture of Frauenkirche, Dresden.",
       "description": "A Dresden landmark burned into wood."
+    },
+    {
+      "title": "India themed coasters",
+      "category": "Wood Burning",
+      "dateAdded": "2026",
+      "image": "/assets/uploads/Wood Working/india_coasters.jpg",
+      "imageAlt": "India themed coasters",
+      "description": "Coasters from India with custom wood-burned art."
     }
   ]
 }
