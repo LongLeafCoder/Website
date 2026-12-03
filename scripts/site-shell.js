@@ -3,8 +3,9 @@
     if (!document.querySelector('link[rel~="icon"]')) {
       const favicon = document.createElement('link');
       favicon.rel = 'icon';
-      favicon.type = 'image/svg+xml';
-      favicon.href = '/assets/tarheel-maker-logo.svg';
+      favicon.type = 'image/png';
+      favicon.sizes = '96x96';
+      favicon.href = '/assets/tarheel-maker-favicon.png?v=4';
       document.head.append(favicon);
     }
 
@@ -53,7 +54,7 @@
         #site-header .wrap, #site-footer .wrap { width: min(1240px, calc(100% - 72px)); margin: 0 auto; }
         #site-header .nav { display: flex; align-items: center; justify-content: space-between; min-height: 94px; }
         #site-header .mark { display: flex; align-items: center; gap: 10px; color: inherit; font: 600 19px/1 'Newsreader', serif; letter-spacing: 0; text-decoration: none; }
-        #site-header .brand-logo { display: block; width: 58px; height: 58px; object-fit: contain; }
+        #site-header .brand-logo { display: block; width: 58px; height: 58px; object-fit: contain; filter: brightness(0) invert(1); }
         .brand-watermark { display: block; width: 64px; height: 64px; object-fit: contain; }
         .page-brand-mark { display: inline-flex; align-items: center; gap: 12px; }
         .page-brand-mark .brand-watermark { width: 48px; height: 48px; }
@@ -65,7 +66,7 @@
         #site-footer .footer-main { display: grid; grid-template-columns: minmax(230px,1.6fr) repeat(2,minmax(0,1fr)); gap: 40px; padding-bottom: 38px; }
         #site-footer .footer-brand { max-width: 300px; }
         #site-footer .footer-brand-link { display: flex; align-items: center; gap: 12px; width: fit-content; margin-bottom: 14px; color: #f6f0e7; text-decoration: none; }
-        #site-footer .footer-brand-logo { display: block; width: 72px; height: 72px; object-fit: contain; }
+        #site-footer .footer-brand-logo { display: block; width: 72px; height: 72px; object-fit: contain; filter: brightness(0) invert(1); }
         #site-footer .footer-brand strong { display: block; color: #f6f0e7; font: 600 24px/1.1 'Newsreader', serif; }
         #site-footer .footer-brand p { margin: 0 0 12px; color: #cfc5ba; font-size: 13px; line-height: 1.55; }
         #site-footer .footer-column h3 { margin: 4px 0 12px; color: #d5a17b; font: 600 11px 'DM Sans', sans-serif; letter-spacing: 0; text-transform: uppercase; }

@@ -18,8 +18,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  if (paragraphs && Array.isArray(about.paragraphs)) {
-    paragraphs.replaceChildren(...about.paragraphs
+  if (paragraphs && (Array.isArray(about.paragraphs) || typeof about.paragraphs === 'string')) {
+    const aboutParagraphs = typeof about.paragraphs === 'string'
+      ? about.paragraphs.split(/\n\s*\n/)
+      : about.paragraphs;
+    paragraphs.replaceChildren(...aboutParagraphs
       .map(text => typeof text === 'string' ? text : text && text.paragraph)
       .filter(text => String(text || '').trim())
       .map(text => {

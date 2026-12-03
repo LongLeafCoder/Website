@@ -28,6 +28,123 @@ document.addEventListener('DOMContentLoaded', async () => {
   const postUrl = post => `${root}pages/writing.html?slug=${encodeURIComponent(post.slug)}`;
   const articleHref = post => (post && post.path) ? `${root}${post.path}` : postUrl(post);
 
+  const appendInlineMarkdown = (container, text) => {
+    const formatting = /\[([^\]]+)\]\(([^)]+)\)|\*\*(.+?)\*\*|__(.+?)__|\*([^*\n]+)\*|_([^_\n]+)_|`([^`]+)`/g;
+    let cursor = 0;
+    let match;
+
+    while ((match = formatting.exec(text))) {
+      container.append(document.createTextNode(text.slice(cursor, match.index).replace(/\n/g, ' ')));
+      if (match[1]) {
+        let destination;
+        try {
+          const url = new URL(match[2], document.baseURI);
+          if (['http:', 'https:', 'mailto:'].includes(url.protocol)) destination = url.href;
+        } catch {
+          destination = null;
+        }
+        if (destination) {
+          const link = document.createElement('a');
+          link.href = destination;
+          link.textContent = match[1];
+          container.append(link);
+        } else {
+          container.append(document.createTextNode(match[0]));
+        }
+      } else if (match[3] || match[4]) {
+        const strong = document.createElement('strong');
+        strong.textContent = match[3] || match[4];
+        container.append(strong);
+      } else if (match[5] || match[6]) {
+        const emphasis = document.createElement('em');
+        emphasis.textContent = match[5] || match[6];
+        container.append(emphasis);
+      } else {
+        const code = document.createElement('code');
+        code.textContent = match[7];
+        container.append(code);
+      }
+      cursor = formatting.lastIndex;
+    }
+
+    container.append(document.createTextNode(text.slice(cursor).replace(/\n/g, ' ')));
+  };
+
+  const renderMarkdown = markdown => {
+    const fragment = document.createDocumentFragment();
+    const lines = String(markdown || '').replace(/\r\n?/g, '\n').split('\n');
+    let index = 0;
+
+    const isBlockStart = line =>
+      /^\s{0,3}(?:#{1,6}\s|>\s?|[-*+]\s+|\d+[.)]\s+|---+\s*$)/.test(line);
+
+    while (index < lines.length) {
+      if (!lines[index].trim()) {
+        index += 1;
+        continue;
+      }
+
+      const heading = lines[index].match(/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/);
+      if (heading) {
+        const element = document.createElement(`h${Math.min(heading[1].length + 1, 6)}`);
+        appendInlineMarkdown(element, heading[2]);
+        fragment.append(element);
+        index += 1;
+        continue;
+      }
+
+      if (/^\s{0,3}>/.test(lines[index])) {
+        const quoteLines = [];
+        while (index < lines.length && /^\s{0,3}>/.test(lines[index])) {
+          quoteLines.push(lines[index].replace(/^\s{0,3}>\s?/, ''));
+          index += 1;
+        }
+        const quote = document.createElement('blockquote');
+        const paragraph = document.createElement('p');
+        appendInlineMarkdown(paragraph, quoteLines.join('\n'));
+        quote.append(paragraph);
+        fragment.append(quote);
+        continue;
+      }
+
+      const listMatch = lines[index].match(/^\s{0,3}([-*+])\s+|^\s{0,3}(\d+)[.)]\s+/);
+      if (listMatch) {
+        const ordered = Boolean(listMatch[2]);
+        const list = document.createElement(ordered ? 'ol' : 'ul');
+        const itemPattern = ordered ? /^\s{0,3}\d+[.)]\s+/ : /^\s{0,3}[-*+]\s+/;
+        while (index < lines.length && itemPattern.test(lines[index])) {
+          const item = document.createElement('li');
+          appendInlineMarkdown(item, lines[index].replace(itemPattern, ''));
+          list.append(item);
+          index += 1;
+        }
+        fragment.append(list);
+        continue;
+      }
+
+      if (/^\s{0,3}---+\s*$/.test(lines[index])) {
+        fragment.append(document.createElement('hr'));
+        index += 1;
+        continue;
+      }
+
+      const paragraphLines = [];
+      while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index])) {
+        paragraphLines.push(lines[index]);
+        index += 1;
+      }
+      if (paragraphLines.length === 0) {
+        paragraphLines.push(lines[index]);
+        index += 1;
+      }
+      const paragraph = document.createElement('p');
+      appendInlineMarkdown(paragraph, paragraphLines.join('\n'));
+      fragment.append(paragraph);
+    }
+
+    return fragment;
+  };
+
   const createCard = (post, compact) => {
     const article = document.createElement('article');
     article.className = 'post';
@@ -107,10 +224,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     cover.hidden = false;
   }
   const body = document.querySelector('[data-writing-body]');
-  const paragraphs = String(post.body || '').split(/\n\s*\n/).filter(paragraph => paragraph.trim());
-  body.replaceChildren(...paragraphs.map(text => {
-    const paragraph = document.createElement('p');
-    paragraph.textContent = text;
-    return paragraph;
-  }));
+  body.replaceChildren(renderMarkdown(post.body));
 });

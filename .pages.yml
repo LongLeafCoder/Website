@@ -29,11 +29,6 @@ content:
         type: file
         path: pages/secret-chat.html
         format: code
-      - name: shop
-        label: Shop page
-        type: file
-        path: pages/shop.html
-        format: code
       - name: working-on
         label: Working on page
         type: file
@@ -64,16 +59,6 @@ content:
         type: file
         path: pages/writing-unfinished.html
         format: code
-      - name: privacy
-        label: Privacy page
-        type: file
-        path: pages/privacy.html
-        format: code
-      - name: terms
-        label: Terms page
-        type: file
-        path: pages/terms.html
-        format: code
   - name: frontend-scripts
     label: Site behavior
     type: group
@@ -98,12 +83,7 @@ content:
             type: string
           - name: paragraphs
             label: About paragraphs
-            type: object
-            list:
-              fields:
-                - name: paragraph
-                  label: Paragraph
-                  type: text
+            type: text
           - name: photos
             label: Additional photos
             type: object
@@ -216,5 +196,8 @@ content:
             label: Image description
             type: string
           - name: body
-            label: Article paragraphs (separate with a blank line)
-            type: text
+            label: Article body
+            type: rich-text
+            options:
+              format: markdown
+              media: false
