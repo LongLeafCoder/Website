@@ -43,7 +43,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (image.naturalHeight > image.naturalWidth) image.style.objectPosition = 'center top';
       };
       image.addEventListener('load', positionPortrait, { once: true });
-      image.src = post.image;
+      if (typeof post.image === 'string' && post.image) {
+        image.src = new URL(post.image, document.baseURI).href;
+      }
       image.alt = post.imageAlt || '';
       image.loading = 'lazy';
       if (image.complete) positionPortrait();
@@ -81,7 +83,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     homeGrid.replaceChildren(...latestPosts.slice(0, 3).map(post => createCard(post, true)));
   }
   if (writingsGrid) {
-    writingsGrid.replaceChildren(...posts.map(post => createCard(post, false)));
+    const newestFirst = [...posts].sort((first, second) => postTimestamp(second) - postTimestamp(first));
+    writingsGrid.replaceChildren(...newestFirst.map(post => createCard(post, false)));
   }
 
   if (!detail) return;
@@ -99,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const cover = document.querySelector('[data-writing-cover]');
   const coverImage = document.querySelector('[data-writing-image]');
   if (post.image && cover && coverImage) {
-    coverImage.src = post.image;
+    coverImage.src = new URL(post.image, document.baseURI).href;
     coverImage.alt = post.imageAlt || '';
     cover.hidden = false;
   }

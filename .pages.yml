@@ -78,6 +78,48 @@ content:
     label: Site behavior
     type: group
     items:
+      - name: about-content
+        label: About page content
+        type: file
+        path: content/about.json
+        format: json
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: signature
+            label: Signature
+            type: string
+          - name: portrait
+            label: Main portrait
+            type: image
+          - name: portraitAlt
+            label: Main portrait description
+            type: string
+          - name: paragraphs
+            label: About paragraphs
+            type: object
+            list:
+              fields:
+                - name: paragraph
+                  label: Paragraph
+                  type: text
+          - name: photos
+            label: Additional photos
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+              fields:
+                - name: src
+                  label: Photo
+                  type: image
+                - name: alt
+                  label: Photo description
+                  type: string
+                - name: caption
+                  label: Caption
+                  type: string
       - name: site-shell
         label: Shared header and footer
         type: file

@@ -91,7 +91,9 @@
     card.className = "card";
 
     const image = document.createElement("img");
-    image.src = project.image;
+    if (typeof project.image === 'string' && project.image) {
+      image.src = new URL(project.image, document.baseURI).href;
+    }
     image.alt = project.imageAlt || project.title;
     image.dataset.slideshowTitle = project.title;
     image.loading = "lazy";
