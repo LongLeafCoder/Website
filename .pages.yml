@@ -90,16 +90,16 @@ content:
             list:
               collapsible:
                 collapsed: true
-              fields:
-                - name: src
-                  label: Photo
-                  type: image
-                - name: alt
-                  label: Photo description
-                  type: string
-                - name: caption
-                  label: Caption
-                  type: string
+            fields:
+              - name: src
+                label: Photo
+                type: image
+              - name: alt
+                label: Photo description
+                type: string
+              - name: caption
+                label: Caption
+                type: string
       - name: site-shell
         label: Shared header and footer
         type: file
