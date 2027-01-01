@@ -24,11 +24,6 @@ content:
         type: file
         path: pages/contact.html
         format: code
-      - name: private-chat
-        label: Private chat prototype
-        type: file
-        path: pages/secret-chat.html
-        format: code
       - name: working-on
         label: Working on page
         type: file
