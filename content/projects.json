@@ -63,6 +63,14 @@
       "image": "/assets/uploads/Wood Working/india_coasters.jpg",
       "imageAlt": "India themed coasters",
       "description": "Coasters from India with custom wood-burned art."
+    },
+    {
+      "title": "Iwo Jima Wood Burning",
+      "category": "Wood Burning",
+      "dateAdded": "2025-05",
+      "image": "/assets/uploads/Wood Working/Iwo Jima 2.jpeg",
+      "imageAlt": "The flag raising on Iwo Jima wood burned art.",
+      "description": "This is a wood burning of the famous flag raising on Iwo Jima."
     }
   ]
 }
